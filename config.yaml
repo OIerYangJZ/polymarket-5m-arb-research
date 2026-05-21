@@ -1,0 +1,33 @@
+# ==========================================
+# Polymarket 5-Minute Arbitrage Research Config
+# ==========================================
+
+markets:
+  assets:
+    - BTC
+    - ETH
+
+strategy:
+  min_net_edge: 0.005
+  fee_buffer: 0.002
+  slippage_buffer: 0.002
+  avoid_last_seconds: 30
+  min_seconds_to_expiry: 45
+  latency_assumption_ms: 500
+
+risk:
+  max_order_size_usdc: 5
+  max_total_exposure_usdc: 25
+  max_daily_loss_usdc: 10
+  max_failed_legs_per_hour: 2
+  stale_orderbook_threshold_seconds: 2
+
+execution:
+  dry_run: true
+  manual_confirmation_required: true
+  confirmation_phrase: EXECUTE
+
+logging:
+  sqlite_path: data/polymarket.db
+  monitor_log_path: logs/monitor.log
+  report_dir: reports/
